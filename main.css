@@ -1,0 +1,169 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* Base Styles */
+body { 
+    font-family: 'Inter', sans-serif; 
+}
+
+/* Hero Background */
+.hero-bg {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23654321" width="1200" height="800"/><circle fill="%23D2691E" cx="200" cy="200" r="100" opacity="0.3"/><circle fill="%238B4513" cx="800" cy="400" r="150" opacity="0.2"/><circle fill="%23A0522D" cx="1000" cy="600" r="80" opacity="0.4"/><rect fill="%23FFD700" x="100" y="100" width="20" height="20" opacity="0.6"/><rect fill="%23FF6347" x="900" y="200" width="15" height="15" opacity="0.5"/></svg>');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Robot Float Animation */
+.robot-float {
+    animation: robotFloat 3s ease-in-out infinite;
+}
+
+@keyframes robotFloat {
+    0%, 100% { 
+        transform: translateY(0px) rotate(0deg); 
+    }
+    50% { 
+        transform: translateY(-15px) rotate(2deg); 
+    }
+}
+
+/* Card Hover Effects */
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+}
+
+/* Steam Animation */
+.steam-animation {
+    animation: steam 2s ease-in-out infinite;
+}
+
+@keyframes steam {
+    0%, 100% { 
+        opacity: 0.6; 
+        transform: translateY(0px) scale(1); 
+    }
+    50% { 
+        opacity: 1; 
+        transform: translateY(-8px) scale(1.1); 
+    }
+}
+
+/* Robot Glow Effect */
+.robot-glow {
+    animation: robotGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes robotGlow {
+    0% { 
+        text-shadow: 0 0 10px #3b82f6; 
+    }
+    100% { 
+        text-shadow: 0 0 20px #3b82f6, 0 0 30px #3b82f6; 
+    }
+}
+
+/* Text Shadow */
+.text-shadow {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Gradient Text */
+.gradient-text {
+    background: linear-gradient(45deg, #8B4513, #D2691E);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Coffee Menu Background */
+.coffee-menu-bg {
+    background: linear-gradient(135deg, #f7f3f0 0%, #e8ddd4 100%);
+}
+
+/* Tech Grid Pattern */
+.tech-grid {
+    background-image: 
+        linear-gradient(rgba(59, 128, 239, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* Active States */
+.menu-tab.active {
+    background-color: #2563eb;
+    color: white;
+}
+
+.login-tab.active {
+    background-color: white;
+    color: #2563eb;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .robot-float {
+        font-size: 3rem;
+    }
+    
+    .hero-bg h1 {
+        font-size: 3rem;
+    }
+    
+    .card-hover {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Focus States */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: transparent;
+    box-shadow: 0 0 0 2px #3b82f6;
+}
+
+/* Button Transitions */
+button {
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+/* Modal Overlay */
+#login-modal {
+    backdrop-filter: blur(4px);
+}
+
+/* Dropdown Menu */
+#dropdown-menu {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* Success States */
+.success {
+    background-color: #10b981;
+    color: white;
+}
+
+/* Error States */
+.error {
+    background-color: #ef4444;
+    color: white;
+}

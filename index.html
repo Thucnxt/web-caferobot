@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <script src="main.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoboCafe - Cafe Robot Tương Lai</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex items-center">
+                        <img src="ảnh/logo2.png" alt="RoboCafe Logo" class="w-10 h-10 rounded-lg mr-2" />
+                        <span class="text-2xl font-bold text-blue-600">RoboCafe</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Trang Chủ</a>
+                    <a href="#services" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Dịch Vụ Robot</a>
+                    <a href="#menu" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Thực Đơn</a>
+                    <a href="#gallery" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Không Gian</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Liên Hệ</a>
+                    <button id="login-btn" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full font-medium transition-colors">
+                        Đăng Nhập
+                    </button>
+                    <div id="user-menu" class="hidden relative">
+                        <button id="user-avatar" class="flex items-center space-x-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-full font-medium transition-colors">
+                            <img id="user-avatar-img" src="ảnh/default-avatar.png" alt="Avatar" class="w-7 h-7 rounded-full bg-white object-cover" />
+                            <span id="user-name">User</span>
+                            <span>▼</span>
+                        </button>
+                        <div id="dropdown-menu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Thông Tin Cá Nhân</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Lịch Sử Đặt Hàng</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Cài Đặt</a>
+                            <hr class="my-1">
+                            <button id="logout-btn" class="block w-full text-left px-4 py-2 text-red-600 hover:bg-gray-100">Đăng Xuất</button>
+                        </div>
+                    </div>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Trang Chủ</a>
+                <a href="#services" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Dịch Vụ Robot</a>
+                <a href="#menu" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Thực Đơn</a>
+                <a href="#gallery" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Không Gian</a>
+                <a href="#contact" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Liên Hệ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 relative">
+            <button id="close-modal" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl">×</button>
+            
+            <div class="text-center mb-6">
+                <div class="robot-glow text-4xl mb-4">🤖</div>
+                <h2 class="text-2xl font-bold text-gray-900">Đăng Nhập RoboCafe</h2>
+                <p class="text-gray-600 mt-2">Truy cập hệ thống AI để có trải nghiệm tốt nhất</p>
+            </div>
+
+            <div id="login-tabs" class="flex mb-6 bg-gray-100 rounded-lg p-1">
+                <button class="login-tab active flex-1 py-2 px-4 rounded-md bg-white text-blue-600 font-medium transition-all" data-tab="login">
+                    Đăng Nhập
+                </button>
+                <button class="login-tab flex-1 py-2 px-4 rounded-md text-gray-600 font-medium transition-all" data-tab="register">
+                    Đăng Ký
+                </button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email hoặc Tên đăng nhập</label>
+                    <input type="text" id="login-username" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Nhập email hoặc tên đăng nhập">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Mật khẩu</label>
+                    <input type="password" id="login-password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Nhập mật khẩu">
+                </div>
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center">
+                        <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                        <span class="ml-2 text-sm text-gray-600">Ghi nhớ đăng nhập</span>
+                    </label>
+                    <a href="#" class="text-sm text-blue-600 hover:text-blue-700">Quên mật khẩu?</a>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors">
+                    🤖 Đăng Nhập với AI
+                </button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="space-y-4 hidden">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Họ và tên</label>
+                    <input type="text" id="register-fullname" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Nhập họ và tên">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                    <input type="email" id="register-email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Nhập email">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Mật khẩu</label>
+                    <input type="password" id="register-password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Nhập mật khẩu">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Xác nhận mật khẩu</label>
+                    <input type="password" id="register-confirm" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Nhập lại mật khẩu">
+                </div>
+                <div class="flex items-center">
+                    <input type="checkbox" id="agree-terms" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                    <label for="agree-terms" class="ml-2 text-sm text-gray-600">Tôi đồng ý với <a href="#" class="text-blue-600 hover:text-blue-700">Điều khoản sử dụng</a></label>
+                </div>
+                <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors">
+                    🤖 Tạo Tài Khoản AI
+                </button>
+            </form>
+
+            <div class="mt-6 text-center">
+                <p class="text-gray-600 mb-4">Hoặc đăng nhập bằng</p>
+                <div class="flex space-x-4">
+                    <button class="flex-1 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded-lg transition-colors">
+                        📧 Google
+                    </button>
+                    <button class="flex-1 bg-blue-800 hover:bg-blue-900 text-white py-2 px-4 rounded-lg transition-colors">
+                        📘 Facebook
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="text-center text-white">
+                <div class="robot-float robot-glow text-6xl mb-8">🤖</div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 text-shadow">
+                    RoboCafe
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto text-shadow">
+                    Cafe Robot Tương Lai - Nơi công nghệ AI gặp gỡ hương vị cafe Việt Nam đậm đà
+                </p>
+                <div class="space-x-4">
+                    <button class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 px-8 rounded-full text-lg transition-all transform hover:scale-105">
+                        Trải Nghiệm Robot
+                    </button>
+                    <button class="border-2 border-white text-white hover:bg-white hover:text-blue-800 font-semibold py-4 px-8 rounded-full text-lg transition-all">
+                        Xem Dịch Vụ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Robot Services Section -->
+    <section id="services" class="py-20 bg-white tech-grid">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Dịch Vụ Robot Độc Đáo</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Khám phá những dịch vụ tự động hóa tiên tiến mang đến trải nghiệm cafe hoàn toàn mới
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-gradient-to-br from-blue-50 to-indigo-100 p-8 rounded-2xl text-center border border-blue-200">
+                    <div class="robot-glow text-5xl mb-4">🤖</div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">Robot Barista</h3>
+                    <p class="text-gray-600">Robot barista chuyên nghiệp pha chế từng ly cafe với độ chính xác hoàn hảo, đảm bảo hương vị nhất quán mọi lúc</p>
+                </div>
+                
+                <div class="card-hover bg-gradient-to-br from-green-50 to-emerald-100 p-8 rounded-2xl text-center border border-green-200">
+                    <div class="robot-glow text-5xl mb-4">🚁</div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">Giao Hàng Drone</h3>
+                    <p class="text-gray-600">Hệ thống drone thông minh giao đồ uống đến tận bàn trong thời gian kỷ lục, không cần chờ đợi</p>
+                </div>
+                
+                <div class="card-hover bg-gradient-to-br from-purple-50 to-violet-100 p-8 rounded-2xl text-center border border-purple-200">
+                    <div class="robot-glow text-5xl mb-4">🧠</div>
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">AI Gợi Ý Thông Minh</h3>
+                    <p class="text-gray-600">Trí tuệ nhân tạo phân tích sở thích và gợi ý đồ uống phù hợp nhất với từng khách hàng</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold text-gray-900 mb-6">
+                        Về <span class="gradient-text">RoboCafe</span>
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        RoboCafe là tiên phong trong việc ứng dụng công nghệ robot và AI vào ngành cafe tại Việt Nam. 
+                        Chúng tôi kết hợp giữa nghệ thuật pha chế truyền thống và công nghệ tự động hóa hiện đại.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        Với đội ngũ kỹ sư AI, robot và barista chuyên nghiệp, chúng tôi tạo ra trải nghiệm cafe 
+                        độc đáo, nhanh chóng và chất lượng cao cho khách hàng trong kỷ nguyên số.
+                    </p>
+                    <div class="grid grid-cols-3 gap-6 text-center">
+                        <div class="p-4">
+                            <div class="text-3xl font-bold text-blue-600 mb-2">50+</div>
+                            <div class="text-gray-600">Robot Phục Vụ</div>
+                        </div>
+                        <div class="p-4">
+                            <div class="text-3xl font-bold text-blue-600 mb-2">25K+</div>
+                            <div class="text-gray-600">Khách Hàng</div>
+                        </div>
+                        <div class="p-4">
+                            <div class="text-3xl font-bold text-blue-600 mb-2">99%</div>
+                            <div class="text-gray-600">Hài Lòng</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="bg-blue-100 rounded-3xl p-8 text-center border border-blue-200">
+                        <div class="robot-float text-8xl mb-4">🏪</div>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-4">Cafe Robot Hiện Đại</h3>
+                        <p class="text-gray-600">Không gian tương lai với công nghệ tiên tiến</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 coffee-menu-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Menu Robot Cafe</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Được chế biến bởi robot với công thức bí mật và công nghệ AI
+                </p>
+            </div>
+
+            <!-- Menu Categories -->
+            <div class="flex justify-center mb-12">
+                <div class="bg-white rounded-full p-2 shadow-lg border border-gray-200">
+                    <button class="menu-tab active px-6 py-3 rounded-full font-medium transition-all bg-blue-600 text-white" data-category="coffee">
+                        Cafe Robot
+                    </button>
+                    <button class="menu-tab px-6 py-3 rounded-full font-medium transition-all text-gray-600 hover:text-blue-600" data-category="drinks">
+                        Đồ Uống Công Nghệ
+                    </button>
+                    <button class="menu-tab px-6 py-3 rounded-full font-medium transition-all text-gray-600 hover:text-blue-600" data-category="food">
+                        Món Ăn Tương Lai
+                    </button>
+                </div>
+            </div>
+
+            <!-- Coffee Menu -->
+            <div class="menu-category active" data-category="coffee">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card-hover bg-white rounded-2xl p-6 shadow-lg border border-gray-200">
+                        <div class="steam-animation robot-glow text-4xl mb-4 text-center">🤖</div>
+                        <h3 class="text-xl font-semibold mb-2 text-gray-900">Espresso Robot</h3>
+                        <p class="text-gray-600 mb-4">Espresso đậm đà được pha bởi robot barista với độ chính xác tuyệt đối</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">45,000₫</span>
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                                Đặt Robot
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-hover bg-white rounded-2xl p-6 shadow-lg border border-gray-200">
+                        <div class="steam-animation robot-glow text-4xl mb-4 text-center">🥛</div>
+                        <h3 class="text-xl font-semibold mb-2 text-gray-900">Latte AI</h3>
+                        <p class="text-gray-600 mb-4">Latte với latte art được vẽ bởi robot với thuật toán AI tiên tiến</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">55,000₫</span>
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                                Đặt Robot
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-hover bg-white rounded-2xl p-6 shadow-lg border border-gray-200">
+                        <div class="steam-animation robot-glow text-4xl mb-4 text-center">🧊</div>
+                        <h3 class="text-xl font-semibold mb-2 text-gray-900">Iced Coffee Nano</h3>
+                        <p class="text-gray-600 mb-4">Cafe đá được pha chế theo công nghệ nano, tối ưu hương vị</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">50,000₫</span>
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                                Đặt Robot
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-hover bg-white rounded-2xl p-6 shadow-lg border border-gray-200">
+                        <div class="steam-animation robot-glow text-4xl mb-4 text-center">☕</div>
+                        <h3 class="text-xl font-semibold mb-2 text-gray-900">Cappuccino 3D</h3>
+                        <p class="text-gray-600 mb-4">Cappuccino với foam 3D được tạo bởi máy in 3D cafe</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">60,000₫</span>
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                                Đặt Robot
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-hover bg-white rounded-2xl p-6 shadow-lg border border-gray-200">
+                        <div class="steam-animation robot-glow text-4xl mb-4 text-center">🌟</div>
+                        <h3 class="text-xl font-semibold mb-2 text-gray-900">Cafe Hologram</h3>
+                        <p class="text-gray-600 mb-4">Cafe đặc biệt với hiệu ứng hologram độc đáo</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">75,000₫</span>
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                                Đặt Robot
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-hover bg-white rounded-2xl p-6 shadow-lg border border-gray-200">
+                        <div class="steam-animation robot-glow text-4xl mb-4 text-center">⚡</div>
+                        <h3 class="text-xl font-semibold mb-2 text-gray-900">Energy Boost</h3>
+                        <p class="text-gray-600 mb-4">Cafe năng lượng với vitamin và khoáng chất tự nhiên</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">65,000₫</span>
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                                Đặt Robot
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drinks Menu -->
+            <div class="menu-category hidden" data-category="drinks">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card-hover bg-white rounded-2xl p-6 shadow-lg border border-gray-200">
+                        <div class="robot-glow text-4xl mb-4 text-center">🧪</div>
+                        <h3 class="text-xl font-semibold mb-2 text-gray-900">Molecular Tea</h3>
+                        <p class="text-gray-600 mb-4">Trà phân tử với công nghệ molecular gastronomy</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">70,000₫</span>
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                                Đặt Robot
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-hover bg-white rounded-2xl p-6 shadow-lg border border-gray-200">
+                        <div class="robot-glow text-4xl mb-4 text-center">🌈</div>
+                        <h3 class="text-xl font-semibold mb-2 text-gray-900">Rainbow Smoothie</h3>
+                        <p class="text-gray-600 mb-4">Sinh tố 7 màu được tạo bởi robot mixer AI</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">55,000₫</span>
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                                Đặt Robot
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-hover bg-white rounded-2xl p-6 shadow-lg border border-gray-200">
+                        <div class="robot-glow text-4xl mb-4 text-center">❄️</div>
+                        <h3 class="text-xl font-semibold mb-2 text-gray-900">Nitrogen Juice</h3>
+                        <p class="text-gray-600 mb-4">Nước ép với nitrogen lạnh, tạo bọt tự nhiên</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">45,000₫</span>
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                                Đặt Robot
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Food Menu -->
+            <div class="menu-category hidden" data-category="food">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card-hover bg-white rounded-2xl p-6 shadow-lg border border-gray-200">
+                        <div class="robot-glow text-4xl mb-4 text-center">🍞</div>
+                        <h3 class="text-xl font-semibold mb-2 text-gray-900">3D Printed Bread</h3>
+                        <p class="text-gray-600 mb-4">Bánh mì được in 3D với hình dạng robot độc đáo</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">35,000₫</span>
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                                Đặt Robot
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-hover bg-white rounded-2xl p-6 shadow-lg border border-gray-200">
+                        <div class="robot-glow text-4xl mb-4 text-center">🍰</div>
+                        <h3 class="text-xl font-semibold mb-2 text-gray-900">Nano Cake</h3>
+                        <p class="text-gray-600 mb-4">Bánh nano với lớp kem được tạo bởi công nghệ vi mô</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">65,000₫</span>
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                                Đặt Robot
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-hover bg-white rounded-2xl p-6 shadow-lg border border-gray-200">
+                        <div class="robot-glow text-4xl mb-4 text-center">🥨</div>
+                        <h3 class="text-xl font-semibold mb-2 text-gray-900">Smart Croissant</h3>
+                        <p class="text-gray-600 mb-4">Bánh croissant thông minh với cảm biến nhiệt độ</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">40,000₫</span>
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                                Đặt Robot
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Không Gian Robot Cafe</h2>
+                <p class="text-xl text-gray-600">Khám phá không gian tương lai với công nghệ hiện đại</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="card-hover bg-gradient-to-br from-blue-100 to-indigo-100 rounded-2xl p-8 text-center h-64 flex flex-col justify-center border border-blue-200">
+                    <div class="robot-glow text-6xl mb-4">🤖</div>
+                    <h3 class="text-xl font-semibold text-gray-900">Khu Robot Barista</h3>
+                    <p class="text-gray-600 mt-2">Robot pha chế chuyên nghiệp</p>
+                </div>
+
+                <div class="card-hover bg-gradient-to-br from-green-100 to-emerald-100 rounded-2xl p-8 text-center h-64 flex flex-col justify-center border border-green-200">
+                    <div class="robot-glow text-6xl mb-4">🚁</div>
+                    <h3 class="text-xl font-semibold text-gray-900">Trạm Drone</h3>
+                    <p class="text-gray-600 mt-2">Giao hàng tự động</p>
+                </div>
+
+                <div class="card-hover bg-gradient-to-br from-purple-100 to-violet-100 rounded-2xl p-8 text-center h-64 flex flex-col justify-center border border-purple-200">
+                    <div class="robot-glow text-6xl mb-4">🖥️</div>
+                    <h3 class="text-xl font-semibold text-gray-900">Khu AI Control</h3>
+                    <p class="text-gray-600 mt-2">Trung tâm điều khiển thông minh</p>
+                </div>
+
+                <div class="card-hover bg-gradient-to-br from-yellow-100 to-amber-100 rounded-2xl p-8 text-center h-64 flex flex-col justify-center border border-yellow-200">
+                    <div class="robot-glow text-6xl mb-4">⚡</div>
+                    <h3 class="text-xl font-semibold text-gray-900">Trạm Sạc Robot</h3>
+                    <p class="text-gray-600 mt-2">Năng lượng tái tạo</p>
+                </div>
+
+                <div class="card-hover bg-gradient-to-br from-red-100 to-rose-100 rounded-2xl p-8 text-center h-64 flex flex-col justify-center border border-red-200">
+                    <div class="robot-glow text-6xl mb-4">🌐</div>
+                    <h3 class="text-xl font-semibold text-gray-900">Khu Hologram</h3>
+                    <p class="text-gray-600 mt-2">Trải nghiệm thực tế ảo</p>
+                </div>
+
+                <div class="card-hover bg-gradient-to-br from-cyan-100 to-blue-100 rounded-2xl p-8 text-center h-64 flex flex-col justify-center border border-cyan-200">
+                    <div class="robot-glow text-6xl mb-4">🛸</div>
+                    <h3 class="text-xl font-semibold text-gray-900">Khu Tương Lai</h3>
+                    <p class="text-gray-600 mt-2">Không gian phi thuyền</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Liên Hệ Robot Cafe</h2>
+                <p class="text-xl text-gray-300">Hãy đến và trải nghiệm cafe robot tương lai</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-8">Thông Tin Liên Hệ</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="robot-glow text-2xl mr-4 mt-1">🤖</div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-1">Địa Chỉ Robot Cafe</h4>
+                                <p class="text-gray-300">123 Đường Công Nghệ, Quận 1, TP.HCM</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="robot-glow text-2xl mr-4 mt-1">📞</div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-1">Hotline Robot</h4>
+                                <p class="text-gray-300">0123 456 789</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="robot-glow text-2xl mr-4 mt-1">✉️</div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-1">Email AI</h4>
+                                <p class="text-gray-300">ai@robocafe.vn</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="robot-glow text-2xl mr-4 mt-1">🕒</div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-1">Giờ Hoạt Động Robot</h4>
+                                <p class="text-gray-300">24/7 - Robot không ngủ!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-2xl p-8 border border-gray-700">
+                    <h3 class="text-2xl font-semibold mb-6">Đặt Bàn Robot</h3>
+                    <form id="contact-form" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Họ Tên</label>
+                            <input type="text" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white" placeholder="Nhập họ tên của bạn">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white" placeholder="Nhập email của bạn">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Ngày</label>
+                                <input type="date" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Giờ</label>
+                                <input type="time" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Dịch Vụ Robot</label>
+                            <select class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white">
+                                <option>Robot Barista</option>
+                                <option>Giao Hàng Drone</option>
+                                <option>AI Gợi Ý</option>
+                                <option>Trải Nghiệm Đầy Đủ</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors">
+                            Đặt Bàn Robot Ngay
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold mb-4">🤖 RoboCafe</div>
+                    <p class="text-gray-400 mb-4">Cafe robot tương lai - Nơi công nghệ gặp gỡ hương vị cafe Việt Nam đậm đà.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-2xl hover:text-blue-400 transition-colors">📘</a>
+                        <a href="#" class="text-2xl hover:text-blue-400 transition-colors">📷</a>
+                        <a href="#" class="text-2xl hover:text-blue-400 transition-colors">🐦</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">Dịch Vụ Robot</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Robot Barista</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Giao Hàng Drone</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">menu gợi Ý</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Hologram Menu</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">Menu Robot</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Cafe Robot</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Đồ Uống AI</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Món Ăn 3D</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Dessert Nano</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">Liên Hệ Robot</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>🤖 123 Đường Công Nghệ, Q1</li>
+                        <li>📞 0123 456 789</li>
+                        <li>✉️ ai@robocafe.vn</li>
+                        <li>🕒 24/7 Robot Service</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 RoboCafe. Powered by AI & Robots. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9650ff44569081d1',t:'MTc1MzUwMjUwMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
